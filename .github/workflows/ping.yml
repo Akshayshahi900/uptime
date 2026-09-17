@@ -5,11 +5,26 @@ on:
   schedule:
     - cron: "*/10 * * * *"
 
-
 jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping Render URL
+      - name: Ping SaffronAI
         run: |
-          curl -s -o /dev/null -w "%{http_code}" https://saffronai-honeypot.onrender.com/
+          curl -s -o /dev/null -w "%{http_code}\n" https://saffronai-honeypot.onrender.com/
+
+      - name: Ping Lorica API
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" https://lorica-bprg.onrender.com/
+
+      - name: Ping Lorica Worker
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" https://lorica-worker.onrender.com/health
+
+      - name: Ping Outmoni Backend
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" https://outmoni-backend.onrender.com/
+
+      - name: Ping Chat Akshay
+        run: |
+          curl -s -o /dev/null -w "%{http_code}\n" https://chat-akshay.onrender.com/api/health
