@@ -9,22 +9,16 @@ jobs:
   ping:
     runs-on: ubuntu-latest
     steps:
-      - name: Ping SaffronAI
+      - name: Ping all services
         run: |
-          curl -s -o /dev/null -w "%{http_code}\n" https://saffronai-honeypot.onrender.com/
-
-      - name: Ping Lorica API
-        run: |
-          curl -s -o /dev/null -w "%{http_code}\n" https://lorica-bprg.onrender.com/
-
-      - name: Ping Lorica Worker
-        run: |
-          curl -s -o /dev/null -w "%{http_code}\n" https://lorica-worker.onrender.com/health
-
-      - name: Ping Outmoni Backend
-        run: |
-          curl -s -o /dev/null -w "%{http_code}\n" https://outmoni-backend.onrender.com/
-
-      - name: Ping Chat Akshay
-        run: |
-          curl -s -o /dev/null -w "%{http_code}\n" https://chat-akshay.onrender.com/api/health
+          urls=(
+          "https://lorica-bprg.onrender.com/"
+          "https://saffronai-honeypot.onrender.com/"
+          "https://lorica-worker.onrender.com/health"
+          "https://outmoni-backend.onrender.com/"
+          "https://chat-akshay.onrender.com/api/health"
+          )
+          for url in "${urls[@]}"; do
+          code=$(curl -s -o /dev/null -w "%{http_code}" "$url")
+          echo "$url -> $code"
+          done
